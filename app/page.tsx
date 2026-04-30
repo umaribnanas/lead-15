@@ -128,7 +128,7 @@ export default function Home() {
       </div>
 
       {/* Edit Modal */}
-      {(editModal && selectedLead) && <EditModal lead={selectedLead} setState={() => setEditModal(false)} onUpdate={refreshLeads} />}
+      {(editModal && selectedLead) && <EditModal lead={selectedLead} setState={setEditModal} onUpdate={refreshLeads} />}
 
       {/* FOOTER */}
       <footer className="flex bg-muted/30 flex-col md:flex-row gap-4 px-8 justify-between md:items-center py-4">

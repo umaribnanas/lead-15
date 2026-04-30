@@ -8,11 +8,9 @@ import { useState } from "react";
 import z from "zod";
 import { Lead } from "@/app/page";
 import { X } from "lucide-react";
-import { useRouter } from "next/navigation";
 
 export default function CtaForm(){
   const [errors, setErrors] = useState<Record<string, string[]>>({});
-  const router = useRouter();
 
     async function handleSubmit(formData: FormData){
       try{
@@ -119,7 +117,7 @@ export default function CtaForm(){
     )
 }
 
-export function EditModal({lead, setState, onUpdate}: {lead: Lead, setState: () => void, onUpdate?: () => void}){
+export function EditModal({lead, setState, onUpdate}: {lead: Lead, setState: (open: boolean) => void, onUpdate?: () => void}){
   const [errors, setErrors] = useState<Record<string, string[]>>({});
     async function handleSubmit(formData: FormData){
       try{
@@ -152,8 +150,8 @@ export function EditModal({lead, setState, onUpdate}: {lead: Lead, setState: () 
             const result = await res.json();
             console.log(result);
             if (res.ok) {
-                setState(); // Close modal
-                onUpdate?.(); // Refresh leads
+                setState(false);
+                onUpdate?.();
             }
         } catch (error: unknown) {
             if (error instanceof z.ZodError) {
