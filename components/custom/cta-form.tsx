@@ -33,7 +33,7 @@ export default function CtaForm(){
             message: message
         }
         console.log(data);
-            const res = await fetch("http://localhost:5000/api/leads", {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/leads`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -142,7 +142,7 @@ export function EditModal({lead, setState, onUpdate}: {lead: Lead, setState: () 
             message: message
         }
         console.log(data);
-            const res = await fetch(`http://localhost:5000/api/leads/${lead.id}`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/leads/${lead.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

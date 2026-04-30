@@ -46,7 +46,7 @@ export default function Home() {
 
   async function refreshLeads() {
     try {
-      const res = await fetch(`http://localhost:5000/api/leads${query ? `?platform=${query}` : ""}`);
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/leads${query ? `?platform=${query}` : ""}`);
       const data = await res.json();
       console.log(data);
       setLeads(data.data);
@@ -57,7 +57,7 @@ export default function Home() {
 
   async function handleDelete(id: number) {
     try {
-      await fetch(`http://localhost:5000/api/leads/${id}`, {
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/leads/${id}`, {
         method: "DELETE",
       });
       refreshLeads();
