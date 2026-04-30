@@ -42,13 +42,13 @@ export default function CtaForm(){
             });
             const result = await res.json();
             console.log(result);
-        } catch (error: any) {
+        } catch (error: unknown) {
             if (error instanceof z.ZodError) {
                 // const fieldErrors = error.flatten().fieldErrors;
                 const fieldErrors = z.treeifyError(error)
                 setErrors(fieldErrors);
             } else {
-                console.error('Error submitting form:', error.message);
+                console.error('Error submitting form:', (error as Error).message);
             }
         }
     }
@@ -155,12 +155,12 @@ export function EditModal({lead, setState, onUpdate}: {lead: Lead, setState: () 
                 setState(); // Close modal
                 onUpdate?.(); // Refresh leads
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             if (error instanceof z.ZodError) {
-                const fieldErrors = error.flatten().fieldErrors;
+                const fieldErrors = z.treeifyError(error)
                 setErrors(fieldErrors);
             } else {
-                console.error('Error updating lead:', error.message);
+                console.error('Error updating lead:', (error as Error).message);
             }
         }
     }
